@@ -99,7 +99,7 @@ public abstract class LedBulbState implements ElectricBehaviour.SyncAppender {
 
     private void updateLightIntensity(double current) {
         // 電流が異常値の場合は消灯
-        if (!Double.isFinite(current)) {
+        if (!Double.isFinite(current) || (current < 0)) {
             lightIntensity = 0.0f;
             updatePowerLevel(0);
             return;

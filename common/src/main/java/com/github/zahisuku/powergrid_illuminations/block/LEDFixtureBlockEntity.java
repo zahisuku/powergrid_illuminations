@@ -40,7 +40,7 @@ public class LEDFixtureBlockEntity extends AbstractLedFixtureBlockEntity impleme
         // 動作点は3.3Vで20mA
         // 逆方向飽和電流, 直列抵抗, 温度（摂氏）, 理想係数, 絶縁破壊電圧, 降伏・飽和電流
         filament = new SwitchedPNJunctionWire(1e-26, 24,25, 1.95,
-            5, 1e-5,
+            3.1, 1e-12,
             anode,cathode,false
         );
         builder.add(filament);

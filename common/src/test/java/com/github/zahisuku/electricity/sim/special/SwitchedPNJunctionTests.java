@@ -23,13 +23,13 @@ class SwitchedPNJunctionTests extends TestHelper {
     void onStateCircuitCalculation() {
         Network net = new Network();
 
-        var anode = net.C(0.001f);
+        var anode = net.C(0f);
         var cathode = net.V(0.0f);
         
         var diode = new SwitchedPNJunctionWire(
                 IS, SERIES_RESISTANCE, TEMPERATURE,
                 IDEALITY_FACTOR,
-                5, 1e-5,
+                3.1, 1e-12,
                 anode, cathode
         );
 
@@ -43,12 +43,12 @@ class SwitchedPNJunctionTests extends TestHelper {
         System.out.printf("Diode voltage: %f V\n", diode.potentialDifference());
         System.out.printf("Diode state: %b\n", diode.getState());
 
-        List<Float> list = List.of(0.005f,0.01f,0.02f,0.03f);
+        List<Float> list = List.of(-0.02f,0f,-0.05f,0f,0.01f,0f);
 
         for(Float current : list){
             anode.setCurrent(current);
 
-            for(int i=0;i<1;i++) {
+            for(int i=0;i<5;i++) {
                 net.calculate();
             }
 
