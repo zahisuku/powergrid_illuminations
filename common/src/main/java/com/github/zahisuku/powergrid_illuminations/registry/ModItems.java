@@ -85,6 +85,17 @@ public class ModItems {
                 )
             );
 
+    public static final RegistrySupplier<Item> LED_COMPONENT = ITEMS
+        .register(
+                "led_component",
+                () -> new Item(
+                        new Item
+                            .Properties()
+                            .arch$tab(ModCreativeTabs.POWERGRID_ILLUMINATIONS_TAB)
+
+                )
+            );
+
     private ModItems() {
     }
 
