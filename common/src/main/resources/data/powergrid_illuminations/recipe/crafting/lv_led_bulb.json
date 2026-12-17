@@ -1,10 +1,5 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [
-    " A ",
-    "ABA",
-    " C "
-  ],
   "key": {
     "A": {
       "item": "minecraft:glass_pane"
@@ -16,8 +11,13 @@
       "item": "create:iron_sheet"
     }
   },
+  "pattern": [
+    " A ",
+    "ABA",
+    " C "
+  ],
   "result": {
-    "item": "powergrid_illuminations:lv_led_bulb",
-    "count": 1
+    "count": 1,
+    "id": "powergrid_illuminations:lv_led_bulb"
   }
 }

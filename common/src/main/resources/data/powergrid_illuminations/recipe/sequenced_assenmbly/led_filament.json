@@ -27,7 +27,7 @@
   "loops": 3,
   "results": [
     {
-      "item": "powergrid_illuminations:led_filament",
+      "id": "powergrid_illuminations:led_filament",
       "count": 1
     }
   ]

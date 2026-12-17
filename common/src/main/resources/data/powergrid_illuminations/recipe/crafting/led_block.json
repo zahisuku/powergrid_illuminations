@@ -24,7 +24,7 @@
     "SSS"
   ],
   "result": {
-    "item": "powergrid_illuminations:led_block",
+    "id": "powergrid_illuminations:led_block",
     "count": 1
   },
   "show_notification": true

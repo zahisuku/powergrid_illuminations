@@ -20,7 +20,7 @@
     }
   },
   "result": {
-    "item": "powergrid_illuminations:led_bulb",
+    "id": "powergrid_illuminations:led_bulb",
     "count": 1
   }
 }
