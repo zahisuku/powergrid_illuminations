@@ -2,7 +2,7 @@ package com.github.zahisuku.powergrid_illuminations.registry;
 
 import com.github.zahisuku.powergrid_illuminations.PowerGridIlluminations;
 import com.github.zahisuku.powergrid_illuminations.block.LEDFixtureBlock;
-import com.github.zahisuku.powergrid_illuminations.block.LedBlock;
+import com.github.zahisuku.powergrid_illuminations.block.led_block.LedBlock;
 
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;

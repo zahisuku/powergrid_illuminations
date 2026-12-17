@@ -1,4 +1,4 @@
-package com.github.zahisuku.powergrid_illuminations.electricity;
+package com.github.zahisuku.powergrid_illuminations.electricity.LedLightBulb;
 
 import com.simibubi.create.foundation.blockEntity.SmartBlockEntity;
 
@@ -15,26 +15,25 @@ import java.util.function.Supplier;
 
 import static com.github.zahisuku.powergrid_illuminations.PowerGridIlluminations.asResource;
 
-
-public class LvLedLightBulb extends LightBulb {
+public class LedLightBulb extends LightBulb {
     private static final float RATED_POWER_WATTS = 3.0f;
-    private static final float RATED_VOLTAGE_VOLTS = 12.0f;
+    private static final float RATED_VOLTAGE_VOLTS = 120.0f;
     private static final float TEMPERATURE_AT_RATED_RESISTANCE = 1450.0f;
     private static final float MIN_RESISTANCE_FACTOR = 0.85f;
     private static final float THERMAL_MASS = 0.00015f;
     private static final float OVERHEAT_TEMPERATURE = 2100.0f;
     private static final float DISSIPATION_DIVISOR = 1450.0f;
-    private static final PartialModel MODEL_OFF = partial("block/lamps/lv_light_bulb");
-    private static final PartialModel MODEL_ON = partial("block/lamps/lv_light_bulb_on");
-    private static final PartialModel MODEL_BROKEN = partial("block/lamps/lv_light_bulb_broken");
-    private static final PartialModel MODEL_LIGHT = partial("block/lamps/lv_light_bulb_light");
-    private static final PartialModel DYED_MODEL_OFF = partial("block/lamps/lv_dyed_light_bulb");
-    private static final PartialModel DYED_MODEL_ON = partial("block/lamps/lv_dyed_light_bulb_on");
-    private static final PartialModel DYED_MODEL_BROKEN = partial("block/lamps/lv_dyed_light_bulb_broken");
-    private static final PartialModel DYED_MODEL_LIGHT = partial("block/lamps/lv_dyed_light_bulb_light");
-    private static final PartialModel DYED_MODEL_BULB = partial("block/lamps/lv_dyed_light_bulb_bulb");
+    private static final PartialModel MODEL_OFF = partial("block/lamps/light_bulb");
+    private static final PartialModel MODEL_ON = partial("block/lamps/light_bulb_on");
+    private static final PartialModel MODEL_BROKEN = partial("block/lamps/light_bulb_broken");
+    private static final PartialModel MODEL_LIGHT = partial("block/lamps/light_bulb_light");
+    private static final PartialModel DYED_MODEL_OFF = partial("block/lamps/dyed_light_bulb");
+    private static final PartialModel DYED_MODEL_ON = partial("block/lamps/dyed_light_bulb_on");
+    private static final PartialModel DYED_MODEL_BROKEN = partial("block/lamps/dyed_light_bulb_broken");
+    private static final PartialModel DYED_MODEL_LIGHT = partial("block/lamps/dyed_light_bulb_light");
+    private static final PartialModel DYED_MODEL_BULB = partial("block/lamps/dyed_light_bulb_bulb");
 
-    public LvLedLightBulb(Item.Properties settings) {
+    public LedLightBulb(Item.Properties settings) {
         super(settings);
         this.canBeDyed = true;
         this.modelSupplier = () -> state -> switch (state) {
@@ -105,6 +104,7 @@ public class LvLedLightBulb extends LightBulb {
     private static PartialModel partial(String path) {
         return PartialModel.of(asResource(path));
     }
+
 
     private void applyRatedValues(
             float ratedPower,

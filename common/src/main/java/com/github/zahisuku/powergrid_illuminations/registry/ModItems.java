@@ -2,6 +2,8 @@ package com.github.zahisuku.powergrid_illuminations.registry;
 
 import com.github.zahisuku.powergrid_illuminations.PowerGridIlluminations;
 import com.github.zahisuku.powergrid_illuminations.electricity.*;
+import com.github.zahisuku.powergrid_illuminations.electricity.LedLightBulb.LedLightBulb;
+import com.github.zahisuku.powergrid_illuminations.electricity.LedLightBulb.LvLedLightBulb;
 
 import dev.architectury.registry.registries.DeferredRegister;
 import dev.architectury.registry.registries.RegistrySupplier;

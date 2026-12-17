@@ -1,4 +1,4 @@
-package com.github.zahisuku.powergrid_illuminations.block;
+package com.github.zahisuku.powergrid_illuminations.block.led_block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
