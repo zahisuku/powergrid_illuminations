@@ -20,10 +20,12 @@ import org.patryk3211.powergrid.circuits.components.*;
 import org.patryk3211.powergrid.circuits.components.properties.ComponentProperty;
 import org.patryk3211.powergrid.circuits.components.properties.ConstantProperty;
 import org.patryk3211.powergrid.circuits.components.properties.EnumProperty;
+import org.patryk3211.powergrid.circuits.components.properties.IntProperty;
 import org.patryk3211.powergrid.circuits.schematic.ComponentFootprint;
 import org.patryk3211.powergrid.circuits.schematic.PlacedComponent;
 import org.patryk3211.powergrid.circuits.thermal.ThermalBuilder;
 import org.patryk3211.powergrid.electricity.sim.AbstractElectricWire;
+import org.patryk3211.powergrid.electricity.sim.special.NeonBulbWire;
 import org.patryk3211.powergrid.electricity.sim.special.PNJunctionWire;
 import org.patryk3211.powergrid.utility.Unit;
 
@@ -32,6 +34,10 @@ import static com.github.zahisuku.powergrid_illuminations.PowerGridIlluminations
 
 public class LedComponent extends OrientableComponent
         implements IRenderedComponent, IGoggleLabel {
+        // 輝度を 0～100 の整数で管理
+        private static final ComponentProperty<Integer> BRIGHTNESS =
+                new IntProperty(MOD_ID, "led_brightness", 0, 0, 100).hidden().unsafe();
+        // モデルの場所
         public static final PartialModel LED_BULB = PartialModel.of(PowerGridIlluminations.asResource("component/led_bulb_bulb"));
         public static final PartialModel LED_GLOW = PartialModel.of(PowerGridIlluminations.asResource("component/led_bulb_glow"));
         // クラスの基本構造
@@ -56,6 +62,7 @@ public class LedComponent extends OrientableComponent
                 properties.add(
                         LABEL,
                         COLOR,
+                        BRIGHTNESS,
                         voltage(3.3f),
                         power(0.1f)
                 );
@@ -71,22 +78,18 @@ public class LedComponent extends OrientableComponent
         ) {
                 // LEDの電気モデルを作成 随時変更
                 var led = new PNJunctionWire(
-                        5.47e-9,
-                        0.075f,
-                        22,
-                        1.783,
-                        1000,
-                        1e-6,
+                        1e-26,
+                        24,
+                        25,
+                        1.95,
+                        3.1,
+                        1e-12,
                         builder.terminalNode(1),
                         builder.terminalNode(0)
                 );
 
                 builder.add(led);
                 placed.add(led);
-
-                // 描画用データ
-                var data = new FloatPair();
-                placed.customData = data;
 
                 // 熱モデル 仮
                 thermals.builder()
@@ -97,27 +100,48 @@ public class LedComponent extends OrientableComponent
                         .addHeatSource(led);
         }
 
+        private static class LedRenderData {
+                float previous;
+                float current;
+
+                void update(float brightness) {
+                        previous = current;
+                        current = brightness;
+                }
+
+                float lerped(float partialTicks) {
+                        return Mth.lerp(partialTicks, previous, current);
+                }
+        }
+
         // tick
         @Override
         public boolean tick(@NotNull PlacedComponent placed) {
-        if (!placed.isClient())
-                return false;
-        var wires = placed.wires;
-        if (wires instanceof AbstractElectricWire led) {
-
-                // 順方向電流[A]を取得する
-                double current = led.current();
-
-                // 20mAを最大輝度の基準とする
-                double brightness = Mth.clamp(
-                        current / 0.02f,
-                        0.0f,
-                        1.0f
-                );
-        }
-
-        renderDataTick(placed);
-        return true;
+                placed.onServerWorld(() -> $ -> {
+                        // サーバー側で照度を管理し、クライアントへ渡す
+                        double current = placed.wires.isEmpty() 
+                                ? 0.0 
+                                : placed.wires.get(0).current();
+                        float brightness = Double.isFinite(current)
+                                ? Mth.clamp((float) (current / 0.02), 0.0f, 1.0f)
+                                : 0.0f;
+                        int level = (int)(brightness * 100);
+                        if (placed.get(BRIGHTNESS) != level) {
+                                placed.set(BRIGHTNESS, level);
+                                placed.notifyClients(BRIGHTNESS);
+                        }
+                });
+                placed.onClientWorld(() -> world -> {
+                        LedRenderData state;
+                        if (placed.customData instanceof LedRenderData current) {
+                                state = current;
+                        } else {
+                                state = new LedRenderData();
+                                placed.customData = state;
+                        }
+                        state.update(placed.get(BRIGHTNESS) / 100.0f);
+                });
+                return true;
         }
 
         
@@ -155,7 +179,7 @@ public class LedComponent extends OrientableComponent
         // 発光量
         float brightness = 0.0f;
 
-        if (placed.customData instanceof FloatPair data) {
+        if (placed.customData instanceof LedRenderData data) {
                 brightness = data.lerped(partialTicks);
         }
 
