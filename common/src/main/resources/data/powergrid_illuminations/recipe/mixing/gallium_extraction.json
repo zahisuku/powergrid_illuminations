@@ -1,0 +1,11 @@
+{
+    "type": "create:mixing",
+    "ingredients": [
+        { "item": "create:crushed_raw_zinc" },
+        { "type": "neoforge:single", "amount": 250, "fluid": "powergrid:acid" }
+    ],
+    "results": [
+        { "id": "powergrid_illuminations:gallium" },
+        { "count": 9, "id": "create:zin_nugget" }
+    ]
+}

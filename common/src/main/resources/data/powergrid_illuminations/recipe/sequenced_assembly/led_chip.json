@@ -1,0 +1,36 @@
+{
+    "type": "create:sequenced_assembly",
+    "ingredient": { "item": "minecraft:quartz" },
+    "loops": 2,
+    "results": [
+        { "count": 4, "id": "powergrid_illuminations:led_chip" }
+    ],
+    "sequence": [
+        {
+            "type": "create:deploying",
+            "ingredients": [
+                {"item": "powergrid_illuminations:incomplete_led_chip"},
+                {"item": "powergrid_illuminations:gallium"}
+            ],
+            "results": [ { "id": "powergrid_illuminations:incomplete_led_chip" } ]
+        },
+        {
+            "type": "create:deploying",
+            "ingredients": [
+                {"item": "powergrid_illuminations:incomplete_led_chip"},
+                {"item": "minecraft:glowstone_dust"}
+            ],
+            "results": [ { "id": "powergrid_illuminations:incomplete_led_chip" } ]
+        },
+        {
+            "type": "create:pressing",
+            "ingredients": [
+                {"item": "powergrid_illuminations:incomplete_led_chip"}
+            ],
+            "results": [
+                {"id": "powergrid_illuminations:incomplete_led_chip"}
+            ]
+        }
+    ],
+    "transitional_item": {"id": "powergrid_illuminations:incomplete_led_chip"}
+}

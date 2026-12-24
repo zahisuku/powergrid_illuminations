@@ -45,6 +45,8 @@ repositories {
     maven { url = "https://maven.createmod.net" } // Create, Ponder, Flywheel
     maven { url = "https://maven.ithundxr.dev/snapshots" } // Registrate
 
+    maven { url = "https://maven.blamejared.com" } // jei
+
       // Sable Companion
     maven {
         name = "RyanHCode"
@@ -73,6 +75,11 @@ dependencies {
     implementation("com.tterrag.registrate:Registrate:${registrate_version}")
 
     modImplementation "maven.modrinth:eWiBLJ9R:ip4gJrgx" // powergrid
+
+    // JEI
+    modCompileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+    modCompileOnly "mezz.jei:jei-${minecraft_version}-neoforge-api:${jei_version}"
+    modLocalRuntime "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
     modLocalRuntime(
         "dev.ryanhcode.sable-companion:sable-companion-common-${minecraft_version}:1.6.0"

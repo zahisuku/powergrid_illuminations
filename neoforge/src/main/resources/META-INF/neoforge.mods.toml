@@ -35,6 +35,13 @@ ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.powergrid_illuminations]]
+modId = "create"
+type = "required"
+versionRange = "[6.0.0,)"
+ordering = "AFTER"
+side = "BOTH"
+
+[[dependencies.powergrid_illuminations]]
 modId = "powergrid"
 type = "required"
 versionRange = "[0.6.1,)"

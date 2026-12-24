@@ -98,6 +98,58 @@ public class ModItems {
                 )
             );
 
+    public static final RegistrySupplier<Item> GALLIUM = ITEMS
+        .register(
+                "gallium",
+                () -> new Item(
+                        new Item
+                            .Properties()
+                            .arch$tab(ModCreativeTabs.POWERGRID_ILLUMINATIONS_TAB)
+                )
+            );
+
+    public static final RegistrySupplier<Item> LED_CHIP = ITEMS
+        .register(
+                "led_chip",
+                () -> new Item(
+                        new Item
+                            .Properties()
+                            .arch$tab(ModCreativeTabs.POWERGRID_ILLUMINATIONS_TAB)
+
+                )
+            );
+
+    public static final RegistrySupplier<Item> INCOMPLETE_LED_CHIP = ITEMS
+        .register(
+                "incomplete_led_chip",
+                () -> new Item(
+                        new Item
+                            .Properties()
+                            .arch$tab(ModCreativeTabs.POWERGRID_ILLUMINATIONS_TAB)
+                )
+            );
+    
+    public static final RegistrySupplier<Item> INCOMPLETE_LED_COMPONENT = ITEMS
+        .register(
+                "incomplete_led_component",
+                () -> new Item(
+                        new Item
+                            .Properties()
+                            .arch$tab(ModCreativeTabs.POWERGRID_ILLUMINATIONS_TAB)
+                )
+            );
+
+    public static final RegistrySupplier<Item> INCOMPOLETE_SMALL_LED_BULB = ITEMS
+        .register(
+                "incomplete_small_led_bulb",
+                () -> new Item(
+                        new Item
+                            .Properties()
+                            .arch$tab(ModCreativeTabs.POWERGRID_ILLUMINATIONS_TAB)
+                )
+            );
+    
+    
     private ModItems() {
     }
 

@@ -1,0 +1,36 @@
+{
+    "type": "create:sequenced_assembly",
+    "ingredient": { "tag": "c:plates/iron" },
+    "loops": 1,
+    "results": [
+        { "count": 2, "id": "powergrid_illuminations:small_led_bulb" }
+    ],
+    "sequence": [
+        {
+            "type": "create:deploying",
+            "ingredients": [
+                {"item": "powergrid_illuminations:incomplete_small_led_bulb"},
+                {"item": "powergrid_illuminations:led_chip"}
+            ],
+            "results": [ { "id": "powergrid_illuminations:incomplete_small_led_bulb" } ]
+        },
+        {
+            "type": "create:deploying",
+            "ingredients": [
+                {"item": "powergrid_illuminations:incomplete_small_led_bulb"},
+                {"item": "minecraft:gold_nugget"}
+            ],
+            "results": [ { "id": "powergrid_illuminations:incomplete_small_led_bulb" } ]
+        },
+        {
+            "type": "create:pressing",
+            "ingredients": [
+                {"item": "powergrid_illuminations:incomplete_small_led_bulb"}
+            ],
+            "results": [
+                {"id": "powergrid_illuminations:incomplete_small_led_bulb"}
+            ]
+        }
+    ],
+    "transitional_item": {"id": "powergrid_illuminations:incomplete_small_led_bulb"}
+}

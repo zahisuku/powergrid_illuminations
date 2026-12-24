@@ -1,0 +1,36 @@
+{
+    "type": "create:sequenced_assembly",
+    "ingredient": { "tag": "c:plates/copper" },
+    "loops": 1,
+    "results": [
+        { "count": 2, "id": "powergrid_illuminations:led_component" }
+    ],
+    "sequence": [
+        {
+            "type": "create:deploying",
+            "ingredients": [
+                {"item": "powergrid_illuminations:incomplete_led_component"},
+                {"item": "powergrid_illuminations:led_chip"}
+            ],
+            "results": [ { "id": "powergrid_illuminations:incomplete_led_component" } ]
+        },
+        {
+            "type": "create:deploying",
+            "ingredients": [
+                {"item": "powergrid_illuminations:incomplete_led_component"},
+                {"item": "minecraft:glass_pane"}
+            ],
+            "results": [ { "id": "powergrid_illuminations:incomplete_led_component" } ]
+        },
+        {
+            "type": "create:pressing",
+            "ingredients": [
+                {"item": "powergrid_illuminations:incomplete_led_component"}
+            ],
+            "results": [
+                {"id": "powergrid_illuminations:incomplete_led_component"}
+            ]
+        }
+    ],
+    "transitional_item": {"id": "powergrid_illuminations:incomplete_led_component"}
+}

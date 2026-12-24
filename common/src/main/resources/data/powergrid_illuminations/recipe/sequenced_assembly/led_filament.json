@@ -3,9 +3,6 @@
   "ingredient": {
     "item": "powergrid:wire"
   },
-  "transitionalItem": {
-    "item": "powergrid:wire"
-  },
   "sequence": [
     {
       "type": "create:deploying",
@@ -19,7 +16,7 @@
       ],
       "results": [
         {
-          "item": "powergrid:wire"
+          "id": "powergrid:wire"
         }
       ]
     }
@@ -30,5 +27,8 @@
       "id": "powergrid_illuminations:led_filament",
       "count": 1
     }
-  ]
+  ],
+  "transitional_item": {
+    "id": "powergrid:wire"
+  }
 }
